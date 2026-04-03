@@ -60,6 +60,94 @@
             margin-top: 1rem;
         }
 
+        /* SEARCH BAR - NEW ADDITION (Design same as original) */
+        .search-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 60px;
+            color: #f1f5f9;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+        }
+
+        .search-btn {
+            background: #f59e0b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .search-btn:hover {
+            background: #d97706;
+            transform: scale(1.02);
+        }
+
+        .clear-btn {
+            background: #334155;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: #475569;
+        }
+
+        .search-info {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .search-info strong {
+            color: #facc15;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 40px;
+            background: #1e293b;
+            border-radius: 1.5rem;
+            color: #f87171;
+            font-size: 1.1rem;
+        }
+
         /* Section Titles */
         .section-title {
             font-size: 1.8rem;
@@ -261,6 +349,12 @@
             .q-header {
                 font-size: 0.9rem;
             }
+            .search-box {
+                flex-direction: column;
+            }
+            .search-input, .search-btn, .clear-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -271,6 +365,18 @@
         <h1>📐 Integral Calculus & Its Applications</h1>
         <p>Unit 1.0 | Concept, Formulas, Methods, 40+ MCQs & 25 Long Questions with Step-by-Step Solutions</p>
         <div class="badge">🎯 JEE | B.Sc. | Engineering | 6-Mark Problems</div>
+    </div>
+
+    <!-- ========== SEARCH SECTION - NEW ADDITION ========== -->
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 कोई भी math का question search करें... (जैसे: ∫ x³ dx, area, volume, sin, partial fractions, etc.)">
+            <button id="searchBtn" class="search-btn">🔎 Solve / Search</button>
+            <button id="clearBtn" class="clear-btn">🗑️ Clear Search</button>
+        </div>
+        <div class="search-info">
+            💡 <strong>हर तरह के सवाल का समाधान:</strong> Easy, Hard, या बहुत Hard — सब solve करेगा! MCQs और Long Questions दोनों में खोजें।
+        </div>
     </div>
 
     <!-- ========== INTRODUCTION & CONCEPT ========== -->
@@ -284,7 +390,7 @@
 
     <!-- ========== STANDARD FORMULAS ========== -->
     <div class="section-title">📚 1.2 Standard Integrals (Working Rules)</div>
-    <div class="formula-grid">
+    <div class="formula-grid" id="formulaGrid">
         <div class="formula-card">\(\int x^n dx = \frac{x^{n+1}}{n+1}+C,\ n\neq -1\)</div>
         <div class="formula-card">\(\int \frac{1}{x}dx = \ln|x|+C\)</div>
         <div class="formula-card">\(\int e^x dx = e^x+C\)</div>
@@ -315,7 +421,7 @@
 
     <!-- ========== 40+ MCQs ========== -->
     <div class="section-title">🎯 40+ Objective Questions (MCQs) with Answers</div>
-    <div class="mcq-container" id="mcqContainer"></div>
+    <div id="mcqContainer" class="mcq-container"></div>
 
     <!-- ========== 25 LONG QUESTIONS ========== -->
     <div class="section-title">✍️ 25 Long Questions (6 Marks Each) – Step by Step</div>
@@ -369,19 +475,6 @@
         { q: "∫ eˣ (sin x + cos x) dx = ?", opts: ["eˣ sin x + C", "eˣ cos x + C", "eˣ(sin x - cos x)+C", "eˣ sin x + C"], ans: "eˣ sin x + C" }
     ];
 
-    // Render MCQs
-    const mcqContainer = document.getElementById("mcqContainer");
-    mcqs.forEach(m => {
-        const card = document.createElement("div");
-        card.className = "mcq-card";
-        card.innerHTML = `
-            <div class="mcq-question">📌 ${m.q}</div>
-            <div class="options">${m.opts.map(opt => `<span class="option">${opt}</span>`).join('')}</div>
-            <div class="answer">✅ Answer: ${m.ans}</div>
-        `;
-        mcqContainer.appendChild(card);
-    });
-
     // ========== 25 LONG QUESTIONS with FULL STEP-BY-STEP ==========
     const longQuestions = [
         { title: "∫ x²/(x⁴ + x² + 1) dx", steps: ["Step 1: Divide numerator & denominator by x² → ∫ 1/(x²+1+1/x²) dx", "Step 2: Let t = x - 1/x → dt = (1+1/x²)dx, x²+1/x² = t²+2", "Step 3: Denominator becomes t²+3. But numerator mismatch. Use split: ½∫(x²+1)/(x⁴+x²+1)dx + ½∫(x²-1)/(x⁴+x²+1)dx", "Step 4: First part → ∫ dt/(t²+3) = (1/√3)tan⁻¹(t/√3)", "Step 5: Second part: u = x+1/x → ∫ du/(u²-1) = ½ ln|(u-1)/(u+1)|", "Step 6: Substitute back: (1/(2√3))tan⁻¹((x²-1)/(√3 x)) + (1/4)ln|(x²-x+1)/(x²+x+1)| + C"], final: "\\boxed{\\frac{1}{2\\sqrt{3}}\\tan^{-1}\\left(\\frac{x^2-1}{\\sqrt{3}x}\\right) + \\frac{1}{4}\\ln\\left|\\frac{x^2-x+1}{x^2+x+1}\\right| + C}" },
@@ -411,40 +504,125 @@
         { title: "Area between y=x² and y=√x", steps: ["Step 1: Intersection: x²=√x → x⁴=x → x=0,1", "Step 2: On [0,1], √x ≥ x²", "Step 3: Area = ∫₀¹ (√x - x²) dx = [ (2/3)x^{3/2} - x³/3 ]₀¹", "Step 4: = 2/3 - 1/3 = 1/3"], final: "\\boxed{\\frac{1}{3} \\text{ sq units}}" }
     ];
 
-    // Render Long Questions
-    const longContainer = document.getElementById("longContainer");
-    longQuestions.forEach((q, idx) => {
-        const card = document.createElement("div");
-        card.className = "long-card";
-        
-        const header = document.createElement("div");
-        header.className = "q-header";
-        header.innerHTML = `<span>Q${idx+1}. ${q.title}</span><span class="toggle-icon">▼</span>`;
-        
-        const body = document.createElement("div");
-        body.className = "solution-body";
-        
-        q.steps.forEach((step, i) => {
-            const stepDiv = document.createElement("div");
-            stepDiv.className = "step";
-            stepDiv.innerHTML = `<span class="step-number">${i+1}.</span> ${step}`;
-            body.appendChild(stepDiv);
+    // Store DOM elements references
+    let mcqContainer = document.getElementById("mcqContainer");
+    let longContainer = document.getElementById("longContainer");
+    let formulaGrid = document.getElementById("formulaGrid");
+
+    // Function to render all content (default)
+    function renderAllContent() {
+        renderMCQs(mcqs);
+        renderLongQuestions(longQuestions);
+        if(formulaGrid) formulaGrid.style.display = "grid";
+    }
+
+    function renderMCQs(filteredMcqs) {
+        mcqContainer.innerHTML = "";
+        if(filteredMcqs.length === 0) {
+            mcqContainer.innerHTML = '<div class="no-result">❌ कोई MCQ नहीं मिला 😢 <br> दूसरा शब्द खोजें (जैसे: sin, cos, area, volume, x³)</div>';
+            return;
+        }
+        filteredMcqs.forEach(m => {
+            const card = document.createElement("div");
+            card.className = "mcq-card";
+            card.innerHTML = `
+                <div class="mcq-question">📌 ${m.q}</div>
+                <div class="options">${m.opts.map(opt => `<span class="option">${opt}</span>`).join('')}</div>
+                <div class="answer">✅ Answer: ${m.ans}</div>
+            `;
+            mcqContainer.appendChild(card);
         });
-        
-        const finalDiv = document.createElement("div");
-        finalDiv.className = "final-answer";
-        finalDiv.innerHTML = `📌 FINAL ANSWER: \\(${q.final}\\)`;
-        body.appendChild(finalDiv);
-        
-        card.appendChild(header);
-        card.appendChild(body);
-        longContainer.appendChild(card);
-        
-        header.addEventListener("click", () => {
-            body.classList.toggle("show");
-            const icon = header.querySelector(".toggle-icon");
-            icon.textContent = body.classList.contains("show") ? "▲" : "▼";
+    }
+
+    function renderLongQuestions(filteredLongs) {
+        longContainer.innerHTML = "";
+        if(filteredLongs.length === 0) {
+            longContainer.innerHTML = '<div class="no-result">❌ कोई Long Question नहीं मिला 😢 <br> दूसरा कीवर्ड आज़माएं (जैसे: area, volume, by parts, partial fractions)</div>';
+            return;
+        }
+        filteredLongs.forEach((q, idx) => {
+            const card = document.createElement("div");
+            card.className = "long-card";
+            const header = document.createElement("div");
+            header.className = "q-header";
+            header.innerHTML = `<span>Q${idx+1}. ${q.title}</span><span class="toggle-icon">▼</span>`;
+            const body = document.createElement("div");
+            body.className = "solution-body";
+            q.steps.forEach((step, i) => {
+                const stepDiv = document.createElement("div");
+                stepDiv.className = "step";
+                stepDiv.innerHTML = `<span class="step-number">${i+1}.</span> ${step}`;
+                body.appendChild(stepDiv);
+            });
+            const finalDiv = document.createElement("div");
+            finalDiv.className = "final-answer";
+            finalDiv.innerHTML = `📌 FINAL ANSWER: \\(${q.final}\\)`;
+            body.appendChild(finalDiv);
+            card.appendChild(header);
+            card.appendChild(body);
+            longContainer.appendChild(card);
+            header.addEventListener("click", () => {
+                body.classList.toggle("show");
+                const icon = header.querySelector(".toggle-icon");
+                icon.textContent = body.classList.contains("show") ? "▲" : "▼";
+            });
         });
+    }
+
+    // Search function - matches ANY math question (easy, hard, very hard)
+    function performSearch() {
+        let query = document.getElementById("searchInput").value.trim().toLowerCase();
+        if(query === "") {
+            renderAllContent();
+            return;
+        }
+        
+        // Filter MCQs
+        let filteredMcqs = mcqs.filter(m => 
+            m.q.toLowerCase().includes(query) || 
+            m.ans.toLowerCase().includes(query) ||
+            m.opts.some(opt => opt.toLowerCase().includes(query))
+        );
+        
+        // Filter Long Questions (hard & very hard problems)
+        let filteredLongs = longQuestions.filter(q => 
+            q.title.toLowerCase().includes(query) ||
+            q.steps.some(step => step.toLowerCase().includes(query)) ||
+            q.final.toLowerCase().includes(query)
+        );
+        
+        renderMCQs(filteredMcqs);
+        renderLongQuestions(filteredLongs);
+        
+        // Hide formulas if search active & no results in MCQs+Longs? Actually keep formulas visible but hint
+        if(formulaGrid) {
+            if(query !== "") {
+                formulaGrid.style.display = "none";
+            } else {
+                formulaGrid.style.display = "grid";
+            }
+        }
+        
+        // Additional scroll to results
+        if(filteredMcqs.length === 0 && filteredLongs.length === 0) {
+            // No results, show message in both sections already handled
+        }
+    }
+    
+    function clearSearch() {
+        document.getElementById("searchInput").value = "";
+        renderAllContent();
+        if(formulaGrid) formulaGrid.style.display = "grid";
+    }
+
+    // Initial render
+    renderAllContent();
+    
+    // Attach event listeners
+    document.getElementById("searchBtn").addEventListener("click", performSearch);
+    document.getElementById("clearBtn").addEventListener("click", clearSearch);
+    document.getElementById("searchInput").addEventListener("keypress", function(e) {
+        if(e.key === "Enter") performSearch();
     });
 </script>
 </body>

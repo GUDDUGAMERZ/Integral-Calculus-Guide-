@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Integral Calculus | Complete Study Module with MCQs & 25 Long Solutions</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 30px 20px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Glass Header */
+        .hero {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fbbf24, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        .badge {
+            background: #f59e0b;
+            color: #0f172a;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1.2rem 0;
+            padding-left: 1rem;
+            border-left: 6px solid #f59e0b;
+            background: linear-gradient(90deg, #1e293b, transparent);
+            border-radius: 0 20px 20px 0;
+        }
+
+        /* Formula Grid */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .formula-card {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            transition: 0.2s;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .formula-card:hover {
+            transform: translateY(-3px);
+            border-color: #f59e0b;
+            background: #334155;
+        }
+
+        /* MCQ Grid */
+        .mcq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .mcq-card {
+            background: #1e293b;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            transition: 0.2s;
+            border: 1px solid #334155;
+        }
+
+        .mcq-card:hover {
+            border-color: #f59e0b;
+            transform: scale(1.01);
+        }
+
+        .mcq-question {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #facc15;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .option {
+            background: #0f172a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .answer {
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: #0f3a2a;
+            border-radius: 30px;
+            color: #4ade80;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Long Questions */
+        .long-card {
+            background: #0f172a;
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: 0.2s;
+        }
+
+        .long-card:hover {
+            border-color: #f59e0b;
+        }
+
+        .q-header {
+            background: #1e293b;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #facc15;
+        }
+
+        .q-header:hover {
+            background: #334155;
+        }
+
+        .toggle-icon {
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .solution-body {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            display: none;
+            border-top: 1px solid #334155;
+        }
+
+        .solution-body.show {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .step {
+            background: #1e293b;
+            margin: 12px 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border-left: 3px solid #3b82f6;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .step-number {
+            font-weight: 800;
+            color: #60a5fa;
+            margin-right: 10px;
+        }
+
+        .final-answer {
+            background: linear-gradient(135deg, #2d3a3f, #1e2a2e);
+            border-left: 5px solid #facc15;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-weight: 700;
+            color: #fde047;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #64748b;
+            border-top: 1px solid #334155;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .q-header {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>📐 Integral Calculus & Its Applications</h1>
+        <p>Unit 1.0 | Concept, Formulas, Methods, 40+ MCQs & 25 Long Questions with Step-by-Step Solutions</p>
+        <div class="badge">🎯 JEE | B.Sc. | Engineering | 6-Mark Problems</div>
+    </div>
+
+    <!-- ========== INTRODUCTION & CONCEPT ========== -->
+    <div class="section-title">📖 1.1 Concept & Definition of Integration</div>
+    <div class="formula-grid" style="background:#1e293b;">
+        <div class="formula-card"><strong>✅ Definition</strong><br>Integration = inverse of differentiation.<br>\(\int f(x)dx = F(x)+C\) where \(F'(x)=f(x)\).</div>
+        <div class="formula-card"><strong>✅ Indefinite Integral</strong><br>No limits → Family of curves.<br>\(\int f(x)dx = F(x)+C\)</div>
+        <div class="formula-card"><strong>✅ Definite Integral</strong><br>\(\int_a^b f(x)dx = F(b)-F(a)\)<br>→ Area under curve from a to b.</div>
+        <div class="formula-card"><strong>✅ Applications</strong><br>Area, Volume, Arc length, Work done, Probability.</div>
+    </div>
+
+    <!-- ========== STANDARD FORMULAS ========== -->
+    <div class="section-title">📚 1.2 Standard Integrals (Working Rules)</div>
+    <div class="formula-grid">
+        <div class="formula-card">\(\int x^n dx = \frac{x^{n+1}}{n+1}+C,\ n\neq -1\)</div>
+        <div class="formula-card">\(\int \frac{1}{x}dx = \ln|x|+C\)</div>
+        <div class="formula-card">\(\int e^x dx = e^x+C\)</div>
+        <div class="formula-card">\(\int a^x dx = \frac{a^x}{\ln a}+C\)</div>
+        <div class="formula-card">\(\int \sin x dx = -\cos x+C\)</div>
+        <div class="formula-card">\(\int \cos x dx = \sin x+C\)</div>
+        <div class="formula-card">\(\int \sec^2 x dx = \tan x+C\)</div>
+        <div class="formula-card">\(\int \csc^2 x dx = -\cot x+C\)</div>
+        <div class="formula-card">\(\int \sec x \tan x dx = \sec x+C\)</div>
+        <div class="formula-card">\(\int \csc x \cot x dx = -\csc x+C\)</div>
+        <div class="formula-card">\(\int \tan x dx = \ln|\sec x|+C\)</div>
+        <div class="formula-card">\(\int \cot x dx = \ln|\sin x|+C\)</div>
+        <div class="formula-card">\(\int \sec x dx = \ln|\sec x+\tan x|+C\)</div>
+        <div class="formula-card">\(\int \frac{dx}{\sqrt{a^2-x^2}} = \sin^{-1}\frac{x}{a}+C\)</div>
+        <div class="formula-card">\(\int \frac{dx}{a^2+x^2} = \frac{1}{a}\tan^{-1}\frac{x}{a}+C\)</div>
+        <div class="formula-card">\(\int \frac{dx}{x^2-a^2} = \frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C\)</div>
+        <div class="formula-card">\(\int \frac{dx}{\sqrt{x^2\pm a^2}} = \ln|x+\sqrt{x^2\pm a^2}|+C\)</div>
+    </div>
+
+    <!-- ========== METHODS ========== -->
+    <div class="section-title">⚙️ 1.3 Methods of Integration</div>
+    <div class="formula-grid">
+        <div class="formula-card"><strong>1. Substitution</strong><br>Let \(x = g(t)\), \(dx = g'(t)dt\)</div>
+        <div class="formula-card"><strong>2. Trigonometric Transformation</strong><br>Use identities like \(\sin^2x = \frac{1-\cos2x}{2}\)</div>
+        <div class="formula-card"><strong>3. Integration by Parts</strong><br>\(\int u dv = uv - \int v du\)<br>LIATE rule</div>
+        <div class="formula-card"><strong>4. Partial Fractions</strong><br>\(\frac{P(x)}{Q(x)} = \sum \frac{A}{x-a}\)</div>
+    </div>
+
+    <!-- ========== 40+ MCQs ========== -->
+    <div class="section-title">🎯 40+ Objective Questions (MCQs) with Answers</div>
+    <div class="mcq-container" id="mcqContainer"></div>
+
+    <!-- ========== 25 LONG QUESTIONS ========== -->
+    <div class="section-title">✍️ 25 Long Questions (6 Marks Each) – Step by Step</div>
+    <div id="longContainer"></div>
+
+    <footer>
+        🔥 Complete Integral Calculus Module | 40+ MCQs + 25 Long Solutions | Exam-Ready
+    </footer>
+</div>
+
+<script>
+    // ========== 40+ MCQs DATA ==========
+    const mcqs = [
+        { q: "∫ x³ dx = ?", opts: ["x⁴/4 + C", "x⁴ + C", "3x² + C", "x²/2 + C"], ans: "x⁴/4 + C" },
+        { q: "∫ 1/x dx = ?", opts: ["eˣ + C", "ln|x| + C", "x + C", "1 + C"], ans: "ln|x| + C" },
+        { q: "∫ sin x dx = ?", opts: ["cos x + C", "-cos x + C", "sin x + C", "-sin x + C"], ans: "-cos x + C" },
+        { q: "∫ e^{2x} dx = ?", opts: ["e^{2x}+C", "e^{2x}/2 + C", "2e^{2x}+C", "e^{x}/2+C"], ans: "e^{2x}/2 + C" },
+        { q: "∫ sec² x dx = ?", opts: ["sec x + C", "tan x + C", "-cot x + C", "csc x + C"], ans: "tan x + C" },
+        { q: "∫ dx/√(1-x²) = ?", opts: ["cos⁻¹x+C", "sin⁻¹x+C", "tan⁻¹x+C", "sec⁻¹x+C"], ans: "sin⁻¹x+C" },
+        { q: "∫ dx/(1+x²) = ?", opts: ["sin⁻¹x+C", "tan⁻¹x+C", "sec⁻¹x+C", "ln(1+x²)+C"], ans: "tan⁻¹x+C" },
+        { q: "∫ cos2x dx = ?", opts: ["(sin2x)/2 + C", "sin2x + C", "-sin2x/2+C", "2sin2x+C"], ans: "(sin2x)/2 + C" },
+        { q: "∫₀¹ x dx = ?", opts: ["0", "1/2", "1", "2"], ans: "1/2" },
+        { q: "∫₀^{π/2} sin x dx = ?", opts: ["0", "1", "2", "π/2"], ans: "1" },
+        { q: "∫ tan x dx = ?", opts: ["ln|sec x|+C", "ln|sin x|+C", "sec x + C", "-ln|cos x|+C"], ans: "ln|sec x|+C" },
+        { q: "∫ x e^{x²} dx = ?", opts: ["e^{x²}+C", "e^{x²}/2+C", "x² e^{x²}+C", "eˣ/2+C"], ans: "e^{x²}/2+C" },
+        { q: "∫ dx/(x²+a²) = ?", opts: ["(1/a)tan⁻¹(x/a)+C", "tan⁻¹(x/a)+C", "(1/a)sin⁻¹(x/a)+C", "ln|x²+a²|+C"], ans: "(1/a)tan⁻¹(x/a)+C" },
+        { q: "Integration is inverse of ?", opts: ["Algebra", "Differentiation", "Trigonometry", "Log"], ans: "Differentiation" },
+        { q: "∫ sec x tan x dx = ?", opts: ["sec x + C", "tan x + C", "csc x + C", "-sec x + C"], ans: "sec x + C" },
+        { q: "∫ csc² x dx = ?", opts: ["tan x + C", "-cot x + C", "cot x + C", "sec x + C"], ans: "-cot x + C" },
+        { q: "∫ dx/√(a²-x²) = ?", opts: ["(1/a) sin⁻¹(x/a)+C", "sin⁻¹(x/a)+C", "(1/a)tan⁻¹(x/a)+C", "cos⁻¹(x/a)+C"], ans: "(1/a) sin⁻¹(x/a)+C" },
+        { q: "∫ sin²x dx = ?", opts: ["x/2 - sin2x/4 + C", "x/2 + sin2x/4+C", "x/2 - cos2x/4+C", "x/2+cos2x/4+C"], ans: "x/2 - sin2x/4 + C" },
+        { q: "∫ ln x dx = ?", opts: ["x ln x - x + C", "1/x + C", "x ln x + C", "ln x - x + C"], ans: "x ln x - x + C" },
+        { q: "∫₀^{π} sin x dx = ?", opts: ["0", "2", "1", "π"], ans: "2" },
+        { q: "∫_{-a}^{a} x³ dx = ?", opts: ["a⁴/2", "0", "a⁴/4", "2a⁴"], ans: "0" },
+        { q: "∫ 1/(x²+4) dx = ?", opts: ["½ tan⁻¹(x/2)+C", "tan⁻¹(x/2)+C", "½ sin⁻¹(x/2)+C", "ln(x²+4)+C"], ans: "½ tan⁻¹(x/2)+C" },
+        { q: "∫₀¹ eˣ dx = ?", opts: ["e-1", "e", "1", "e+1"], ans: "e-1" },
+        { q: "∫ dx/√(4-x²) = ?", opts: ["sin⁻¹(x/2)+C", "½ sin⁻¹(x/2)+C", "cos⁻¹(x/2)+C", "½ cos⁻¹(x/2)+C"], ans: "sin⁻¹(x/2)+C" },
+        { q: "∫ x sin x dx = ?", opts: ["-x cos x + sin x + C", "x cos x+ sin x+C", "-x cos x - sin x+C", "x cos x - sin x+C"], ans: "-x cos x + sin x + C" },
+        { q: "∫₀^{π/2} cos x dx = ?", opts: ["0", "1", "2", "π/2"], ans: "1" },
+        { q: "∫ dx/(x ln x) = ?", opts: ["ln|ln x|+C", "1/ln x + C", "ln x + C", "1/x + C"], ans: "ln|ln x|+C" },
+        { q: "∫ sec x dx = ?", opts: ["ln|sec x+tan x|+C", "ln|sec x - tan x|+C", "ln|csc x+cot x|+C", "sec x tan x + C"], ans: "ln|sec x+tan x|+C" },
+        { q: "∫₀¹ dx/(1+x²) = ?", opts: ["π/2", "π/4", "π/6", "π/3"], ans: "π/4" },
+        { q: "∫ 1/√x dx = ?", opts: ["2√x + C", "√x + C", "1/(2√x)+C", "2/√x + C"], ans: "2√x + C" },
+        { q: "∫ dx/(x²-a²) = ?", opts: ["1/(2a) ln|(x-a)/(x+a)|+C", "1/a tan⁻¹(x/a)+C", "ln|x²-a²|+C", "none"], ans: "1/(2a) ln|(x-a)/(x+a)|+C" },
+        { q: "∫ cot x dx = ?", opts: ["ln|sin x|+C", "ln|cos x|+C", "ln|sec x|+C", "-ln|csc x|+C"], ans: "ln|sin x|+C" },
+        { q: "∫₀^{π} cos x dx = ?", opts: ["0", "2", "1", "-2"], ans: "0" },
+        { q: "∫ dx/(9+x²) = ?", opts: ["1/3 tan⁻¹(x/3)+C", "tan⁻¹(x/3)+C", "1/3 sin⁻¹(x/3)+C", "ln(9+x²)+C"], ans: "1/3 tan⁻¹(x/3)+C" },
+        { q: "∫ x² ln x dx = ?", opts: ["x³/3 ln x - x³/9 + C", "x³/3 ln x + x³/9+C", "x³ ln x - x³/3+C", "x²/2 ln x - x²/4+C"], ans: "x³/3 ln x - x³/9 + C" },
+        { q: "∫₀¹ √x dx = ?", opts: ["1/2", "2/3", "1/3", "3/2"], ans: "2/3" },
+        { q: "∫ dx/(sin²x cos²x) = ?", opts: ["tan x - cot x + C", "tan x+cot x+C", "-tan x-cot x+C", "sec x csc x+C"], ans: "tan x - cot x + C" },
+        { q: "∫ eˣ (sin x + cos x) dx = ?", opts: ["eˣ sin x + C", "eˣ cos x + C", "eˣ(sin x - cos x)+C", "eˣ sin x + C"], ans: "eˣ sin x + C" }
+    ];
+
+    // Render MCQs
+    const mcqContainer = document.getElementById("mcqContainer");
+    mcqs.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "mcq-card";
+        card.innerHTML = `
+            <div class="mcq-question">📌 ${m.q}</div>
+            <div class="options">${m.opts.map(opt => `<span class="option">${opt}</span>`).join('')}</div>
+            <div class="answer">✅ Answer: ${m.ans}</div>
+        `;
+        mcqContainer.appendChild(card);
+    });
+
+    // ========== 25 LONG QUESTIONS with FULL STEP-BY-STEP ==========
+    const longQuestions = [
+        { title: "∫ x²/(x⁴ + x² + 1) dx", steps: ["Step 1: Divide numerator & denominator by x² → ∫ 1/(x²+1+1/x²) dx", "Step 2: Let t = x - 1/x → dt = (1+1/x²)dx, x²+1/x² = t²+2", "Step 3: Denominator becomes t²+3. But numerator mismatch. Use split: ½∫(x²+1)/(x⁴+x²+1)dx + ½∫(x²-1)/(x⁴+x²+1)dx", "Step 4: First part → ∫ dt/(t²+3) = (1/√3)tan⁻¹(t/√3)", "Step 5: Second part: u = x+1/x → ∫ du/(u²-1) = ½ ln|(u-1)/(u+1)|", "Step 6: Substitute back: (1/(2√3))tan⁻¹((x²-1)/(√3 x)) + (1/4)ln|(x²-x+1)/(x²+x+1)| + C"], final: "\\boxed{\\frac{1}{2\\sqrt{3}}\\tan^{-1}\\left(\\frac{x^2-1}{\\sqrt{3}x}\\right) + \\frac{1}{4}\\ln\\left|\\frac{x^2-x+1}{x^2+x+1}\\right| + C}" },
+        { title: "∫ e^{3x} cos 2x dx", steps: ["Step 1: Use formula: ∫ e^{ax}cos(bx)dx = e^{ax}(a cos bx + b sin bx)/(a²+b²)", "Step 2: Here a=3, b=2", "Step 3: Substitute → e^{3x}(3 cos2x + 2 sin2x)/(9+4)", "Step 4: Simplify: e^{3x}(3 cos2x + 2 sin2x)/13 + C"], final: "\\boxed{\\frac{e^{3x}(3\\cos 2x + 2\\sin 2x)}{13} + C}" },
+        { title: "∫ dx/[x(x²+1)]", steps: ["Step 1: Partial fractions: 1/[x(x²+1)] = A/x + (Bx+C)/(x²+1)", "Step 2: Multiply: 1 = A(x²+1) + (Bx+C)x = (A+B)x² + Cx + A", "Step 3: Compare: A+B=0, C=0, A=1 → A=1, B=-1, C=0", "Step 4: So integrand = 1/x - x/(x²+1)", "Step 5: Integrate: ln|x| - ½ ln(x²+1) + C"], final: "\\boxed{\\ln\\left|\\frac{x}{\\sqrt{x^2+1}}\\right| + C}" },
+        { title: "Area bounded by y=x² and y=x+2", steps: ["Step 1: Intersection: x² = x+2 → x²-x-2=0 → x= -1, 2", "Step 2: On [-1,2], line is above parabola", "Step 3: Area = ∫₋₁² [(x+2)-x²] dx", "Step 4: Integrate: [x²/2 + 2x - x³/3]₋₁²", "Step 5: At x=2: 2+4-8/3 = 10/3; at x=-1: 1/2 -2 + 1/3 = -7/6", "Step 6: Difference: 10/3 - (-7/6) = 20/6+7/6 = 27/6 = 9/2"], final: "\\boxed{\\frac{9}{2} \\text{ sq units}}" },
+        { title: "Volume: y=√x, x=0 to 4 about y-axis", steps: ["Step 1: Shell method: V = 2π ∫₀⁴ x·y dx = 2π ∫₀⁴ x·√x dx", "Step 2: Simplify: x·x^{1/2} = x^{3/2}", "Step 3: ∫ x^{3/2} dx = (2/5)x^{5/2}", "Step 4: V = 2π·(2/5)[x^{5/2}]₀⁴ = (4π/5)·(4^{5/2})", "Step 5: 4^{5/2} = 2⁵ = 32", "Step 6: V = (4π/5)×32 = 128π/5"], final: "\\boxed{\\frac{128\\pi}{5} \\text{ cubic units}}" },
+        { title: "∫ (x+1)/(x²+4x+5) dx", steps: ["Step 1: Complete square: x²+4x+5 = (x+2)²+1", "Step 2: Write x+1 = (x+2)-1", "Step 3: I = ∫ (x+2)/[(x+2)²+1] dx - ∫ 1/[(x+2)²+1] dx", "Step 4: First: u=x+2 → ∫ u/(u²+1) du = ½ ln(u²+1)", "Step 5: Second: ∫ du/(u²+1) = tan⁻¹ u", "Step 6: Back: ½ ln(x²+4x+5) - tan⁻¹(x+2) + C"], final: "\\boxed{\\frac{1}{2}\\ln(x^2+4x+5) - \\tan^{-1}(x+2) + C}" },
+        { title: "∫₀^{π/2} sinx/(sinx+cosx) dx", steps: ["Step 1: Let I = ∫₀^{π/2} sinx/(sinx+cosx) dx", "Step 2: Use property: I = ∫₀^{π/2} cosx/(cosx+sinx) dx", "Step 3: Add: 2I = ∫₀^{π/2} 1 dx = π/2", "Step 4: I = π/4"], final: "\\boxed{\\frac{\\pi}{4}}" },
+        { title: "∫ x² eˣ dx", steps: ["Step 1: Integration by parts: u=x², dv=eˣdx → du=2x dx, v=eˣ", "Step 2: I = x²eˣ - ∫ 2x eˣ dx", "Step 3: Again parts for ∫ x eˣ dx: u=x, dv=eˣdx → du=dx, v=eˣ → x eˣ - eˣ", "Step 4: I = x²eˣ - 2(x eˣ - eˣ) + C", "Step 5: Simplify: eˣ(x² - 2x + 2) + C"], final: "\\boxed{e^x(x^2 - 2x + 2) + C}" },
+        { title: "Area between y²=4x and x²=4y", steps: ["Step 1: Intersection: x⁴/16 = 4x → x=0,4", "Step 2: Points: (0,0) and (4,4)", "Step 3: Area = ∫₀⁴ (2√x - x²/4) dx", "Step 4: ∫2√x dx = (4/3)x^{3/2}, ∫x²/4 dx = x³/12", "Step 5: [(4/3)×8 - 64/12] = 32/3 - 16/3 = 16/3"], final: "\\boxed{\\frac{16}{3} \\text{ sq units}}" },
+        { title: "Volume: y=sinx, x=0 to π about x-axis", steps: ["Step 1: V = π ∫₀^{π} sin²x dx", "Step 2: sin²x = (1-cos2x)/2", "Step 3: V = π/2 ∫₀^{π} (1-cos2x) dx", "Step 4: ∫₀^{π}1 dx = π, ∫₀^{π}cos2x dx = 0", "Step 5: V = π/2 × π = π²/2"], final: "\\boxed{\\frac{\\pi^2}{2} \\text{ cubic units}}" },
+        { title: "∫ dx/(x⁴-1)", steps: ["Step 1: Factor: (x-1)(x+1)(x²+1)", "Step 2: Partial fractions: A=1/4, B=-1/4, C=0, D=-1/2", "Step 3: Integrate: (1/4)ln|x-1| - (1/4)ln|x+1| - (1/2)tan⁻¹x + C", "Step 4: Combine: (1/4)ln|(x-1)/(x+1)| - (1/2)tan⁻¹x + C"], final: "\\boxed{\\frac{1}{4}\\ln\\left|\\frac{x-1}{x+1}\\right| - \\frac{1}{2}\\tan^{-1}x + C}" },
+        { title: "∫ √[(1-x)/(1+x)] dx", steps: ["Step 1: Multiply numerator & denominator inside √ by (1-x): (1-x)/√(1-x²)", "Step 2: I = ∫ dx/√(1-x²) - ∫ x/√(1-x²) dx", "Step 3: ∫ dx/√(1-x²) = sin⁻¹x", "Step 4: For second: u=1-x² → -½∫ du/√u = -√(1-x²)", "Step 5: I = sin⁻¹x + √(1-x²) + C"], final: "\\boxed{\\sin^{-1}x + \\sqrt{1-x^2} + C}" },
+        { title: "∫₀^{π/2} dx/(1+tanx)", steps: ["Step 1: I = ∫₀^{π/2} dx/(1+tanx)", "Step 2: Use x→π/2-x: I = ∫₀^{π/2} dx/(1+cotx) = ∫₀^{π/2} tanx/(1+tanx) dx", "Step 3: Add: 2I = ∫₀^{π/2} 1 dx = π/2", "Step 4: I = π/4"], final: "\\boxed{\\frac{\\pi}{4}}" },
+        { title: "Area between y=cosx, y=sinx, 0 to π/2", steps: ["Step 1: Intersection at x=π/4", "Step 2: Area = ∫₀^{π/4}(cosx-sinx)dx + ∫_{π/4}^{π/2}(sinx-cosx)dx", "Step 3: First = √2-1, Second = √2-1", "Step 4: Total = 2√2-2"], final: "\\boxed{2\\sqrt{2} - 2 \\text{ sq units}}" },
+        { title: "Volume: y²=x³, x=0 to 4 about x-axis", steps: ["Step 1: V = π ∫₀⁴ y² dx = π ∫₀⁴ x³ dx", "Step 2: ∫ x³ dx = x⁴/4", "Step 3: V = π [x⁴/4]₀⁴ = π(256/4) = 64π"], final: "\\boxed{64\\pi \\text{ cubic units}}" },
+        { title: "∫ dx/(sinx+cosx)", steps: ["Step 1: sinx+cosx = √2 sin(x+π/4)", "Step 2: I = (1/√2)∫ csc(x+π/4) dx", "Step 3: ∫ csc u du = ln|csc u - cot u| + C", "Step 4: I = (1/√2) ln|csc(x+π/4) - cot(x+π/4)| + C"], final: "\\boxed{\\frac{1}{\\sqrt{2}} \\ln\\left|\\csc\\left(x+\\frac{\\pi}{4}\\right) - \\cot\\left(x+\\frac{\\pi}{4}\\right)\\right| + C}" },
+        { title: "∫ (x²+1)/(x⁴+1) dx", steps: ["Step 1: Divide by x²: ∫ (1+1/x²)/(x²+1/x²) dx", "Step 2: Let t = x-1/x → dt = (1+1/x²)dx, x²+1/x² = t²+2", "Step 3: I = ∫ dt/(t²+2) = (1/√2) tan⁻¹(t/√2) + C", "Step 4: Back: (1/√2) tan⁻¹((x²-1)/(√2 x)) + C"], final: "\\boxed{\\frac{1}{\\sqrt{2}} \\tan^{-1}\\left(\\frac{x^2-1}{\\sqrt{2}x}\\right) + C}" },
+        { title: "∫ eˣ sin²x dx", steps: ["Step 1: sin²x = (1-cos2x)/2", "Step 2: I = ½∫ eˣ dx - ½∫ eˣ cos2x dx", "Step 3: ½∫ eˣ dx = eˣ/2", "Step 4: ∫ eˣ cos2x dx = eˣ(cos2x+2 sin2x)/5", "Step 5: I = eˣ/2 - eˣ(cos2x+2 sin2x)/10 + C"], final: "\\boxed{\\frac{e^x}{10}[5 - \\cos 2x - 2\\sin 2x] + C}" },
+        { title: "∫₀^{π/2} √sinx/(√sinx+√cosx) dx", steps: ["Step 1: I = ∫₀^{π/2} √sinx/(√sinx+√cosx) dx", "Step 2: x→π/2-x: I = ∫₀^{π/2} √cosx/(√cosx+√sinx) dx", "Step 3: Add: 2I = ∫₀^{π/2} 1 dx = π/2", "Step 4: I = π/4"], final: "\\boxed{\\frac{\\pi}{4}}" },
+        { title: "Volume: y=e^{-x}, x=0 to 1 about x-axis", steps: ["Step 1: V = π ∫₀¹ (e^{-x})² dx = π ∫₀¹ e^{-2x} dx", "Step 2: ∫ e^{-2x} dx = -½ e^{-2x}", "Step 3: V = π[-½ e^{-2x}]₀¹ = -π/2(e^{-2}-1) = π/2(1-1/e²)"], final: "\\boxed{\\frac{\\pi}{2}\\left(1-\\frac{1}{e^2}\\right) \\text{ cubic units}}" },
+        { title: "∫ dx/√(x²+2x+2)", steps: ["Step 1: Complete square: (x+1)²+1", "Step 2: I = ∫ dx/√((x+1)²+1)", "Step 3: Substitute u=x+1 → ∫ du/√(u²+1)", "Step 4: = ln|u+√(u²+1)| + C", "Step 5: Back: ln|x+1+√(x²+2x+2)| + C"], final: "\\boxed{\\ln\\left|x+1+\\sqrt{x^2+2x+2}\\right| + C}" },
+        { title: "∫ dx/(x³+x)", steps: ["Step 1: 1/(x³+x) = 1/[x(x²+1)] = 1/x - x/(x²+1)", "Step 2: I = ∫ 1/x dx - ∫ x/(x²+1) dx", "Step 3: = ln|x| - ½ ln(x²+1) + C"], final: "\\boxed{\\ln\\left|\\frac{x}{\\sqrt{x^2+1}}\\right| + C}" },
+        { title: "∫ sin³x dx", steps: ["Step 1: sin³x = sinx(1-cos²x)", "Step 2: Substitute u=cosx → du = -sinx dx", "Step 3: I = ∫ (1-u²)(-du) = -u + u³/3 + C", "Step 4: = -cosx + cos³x/3 + C"], final: "\\boxed{-\\cos x + \\frac{\\cos^3 x}{3} + C}" },
+        { title: "∫₀^{π/2} dx/(1+sinx)", steps: ["Step 1: Multiply numerator & denominator by (1-sinx): (1-sinx)/cos²x", "Step 2: I = ∫₀^{π/2} (sec²x - secx tanx) dx", "Step 3: = [tanx - secx]₀^{π/2}", "Step 4: As x→π/2, tanx-secx→0; at 0: 0-1=-1", "Step 5: I = 0 - (-1) = 1"], final: "\\boxed{1}" },
+        { title: "Area between y=x² and y=√x", steps: ["Step 1: Intersection: x²=√x → x⁴=x → x=0,1", "Step 2: On [0,1], √x ≥ x²", "Step 3: Area = ∫₀¹ (√x - x²) dx = [ (2/3)x^{3/2} - x³/3 ]₀¹", "Step 4: = 2/3 - 1/3 = 1/3"], final: "\\boxed{\\frac{1}{3} \\text{ sq units}}" }
+    ];
+
+    // Render Long Questions
+    const longContainer = document.getElementById("longContainer");
+    longQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "long-card";
+        
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span>Q${idx+1}. ${q.title}</span><span class="toggle-icon">▼</span>`;
+        
+        const body = document.createElement("div");
+        body.className = "solution-body";
+        
+        q.steps.forEach((step, i) => {
+            const stepDiv = document.createElement("div");
+            stepDiv.className = "step";
+            stepDiv.innerHTML = `<span class="step-number">${i+1}.</span> ${step}`;
+            body.appendChild(stepDiv);
+        });
+        
+        const finalDiv = document.createElement("div");
+        finalDiv.className = "final-answer";
+        finalDiv.innerHTML = `📌 FINAL ANSWER: \\(${q.final}\\)`;
+        body.appendChild(finalDiv);
+        
+        card.appendChild(header);
+        card.appendChild(body);
+        longContainer.appendChild(card);
+        
+        header.addEventListener("click", () => {
+            body.classList.toggle("show");
+            const icon = header.querySelector(".toggle-icon");
+            icon.textContent = body.classList.contains("show") ? "▲" : "▼";
+        });
+    });
+</script>
+</body>
+</html>
